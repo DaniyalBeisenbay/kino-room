@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KinoRoom</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          id="genreMenuButton"
+          class="burger-button"
+          type="button"
+          aria-label="Открыть жанры"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a class="brand" href="#" aria-label="KinoRoom">
+          <span class="brand-mark">K</span>
+          <span>KinoRoom</span>
+        </a>
+      </div>
+
+      <div class="top-search" role="search">
+        <label for="searchInput">Поиск фильмов</label>
+        <input id="searchInput" type="search" placeholder="Название, жанр, режиссер" />
+      </div>
+
+      <nav class="nav" aria-label="Разделы">
+        <a href="#catalog">Каталог</a>
+        <a href="#collections">Подборки</a>
+        <a href="#watchlist">Мой список</a>
+      </nav>
+    </header>
+
+    <aside id="genreDrawer" class="genre-drawer" aria-label="Жанры">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">Жанры</p>
+          <h2>Выбери настроение</h2>
+        </div>
+        <button id="closeGenreMenu" class="close-drawer" type="button" aria-label="Закрыть жанры">
+          x
+        </button>
+      </div>
+      <div id="genreList" class="genre-list"></div>
+    </aside>
+    <button id="drawerBackdrop" class="drawer-backdrop" type="button" aria-label="Закрыть меню"></button>
+
+    <main>
+      <section class="experience" aria-label="Каталог фильмов">
+        <div class="spotlight">
+          <img
+            id="spotlightImage"
+            class="spotlight-bg"
+            src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80"
+            alt="Кинозал с большим экраном"
+          />
+          <img
+            id="spotlightPoster"
+            class="spotlight-poster"
+            src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80"
+            alt=""
+          />
+          <div class="spotlight-copy">
+            <p class="eyebrow">Сегодня вечером</p>
+            <h1 id="spotlightTitle">Найди фильм под настроение</h1>
+            <p id="spotlightText">
+              Выбирай жанр, сортируй по рейтингу и собирай свой список на вечер.
+            </p>
+            <div class="spotlight-actions">
+              <button id="featuredButton" type="button">Открыть выбор</button>
+              <a href="#catalog">Смотреть каталог</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Статистика каталога">
+        <div>
+          <strong id="movieCount">0</strong>
+          <span>фильмов</span>
+        </div>
+        <div>
+          <strong id="averageRating">0.0</strong>
+          <span>средний рейтинг</span>
+        </div>
+        <div>
+          <strong id="favoriteCount">0</strong>
+          <span>в моем списке</span>
+        </div>
+      </section>
+
+      <section id="catalog" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Каталог</p>
+            <h2>Фильмы для просмотра</h2>
+          </div>
+          <p id="resultText">Показаны все фильмы</p>
+        </div>
+        <div id="movieGrid" class="movie-grid"></div>
+        <div id="pagination" class="pagination" aria-label="Страницы каталога"></div>
+      </section>
+
+      <section id="collections" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Подборки</p>
+            <h2>Быстрый выбор</h2>
+          </div>
+        </div>
+        <div class="collections">
+          <button class="collection" data-collection="evening" type="button">
+            <span>Вечер без спешки</span>
+            <small>Драмы, детективы, фантастика</small>
+          </button>
+          <button class="collection" data-collection="bright" type="button">
+            <span>Легкое настроение</span>
+            <small>Комедии и приключения</small>
+          </button>
+          <button class="collection" data-collection="classic" type="button">
+            <span>Современная классика</span>
+            <small>Фильмы с рейтингом 8+</small>
+          </button>
+        </div>
+      </section>
+
+      <section id="watchlist" class="section watchlist-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Мой список</p>
+            <h2>Отложено на потом</h2>
+          </div>
+          <button id="clearFavorites" type="button">Очистить</button>
+        </div>
+        <div id="watchlistGrid" class="watchlist-grid"></div>
+      </section>
+    </main>
+
+    <dialog id="movieDialog">
+      <button class="close-dialog" id="closeDialog" type="button" aria-label="Закрыть">
+        x
+      </button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <dialog id="playerDialog" class="player-dialog">
+      <button class="close-dialog" id="closePlayer" type="button" aria-label="Закрыть плеер">
+        x
+      </button>
+      <div id="playerContent"></div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
